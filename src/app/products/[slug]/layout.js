@@ -8,61 +8,48 @@ export async function generateMetadata({ params }) {
 
   try {
     await dbConnect();
-    const product = await Product.findOne({ slug }).select('name description category priceVariants images').lean();
+    const filter = /^[0-9a-f]{24}$/i.test(slug) ? { _id: slug } : { slug };
+    const product = await Product.findOne(filter).select('name slug description images').lean();
 
     if (!product) {
       return {
-        title: 'Product Not Found | BuyResearchChems',
+        title: 'Product Not Found',
         description: 'The product you are looking for could not be found.',
+        robots: { index: false },
       };
     }
 
-    const startingPrice = product.priceVariants?.[0]?.price;
-    const priceText = startingPrice ? ` Starting from \u20AC${startingPrice}.` : '';
-    const shortDesc = product.description
-      ? product.description.slice(0, 155).replace(/\n/g, ' ').trim() + '…'
-      : `Buy ${product.name} — high-purity ${product.category} research compound.${priceText}`;
-
-    const image = product.images?.[0] || `${BASE_URL}/images/logo.png`;
-    const categoryKeywords = [product.category, product.category + ' for sale', 'buy ' + product.category].filter(Boolean);
+    const text = (product.description || '').replace(/\s+/g, ' ').trim();
+    const fallback = `Product information for ${product.name}.`;
+    const shortDesc = text.length > 155
+      ? text.match(/^.{1,154}?[.!?](?=\s|$)/)?.[0] || fallback
+      : text || fallback;
+    const productImage = product.images?.[0];
+    const image = productImage || '/images/site-icon.png';
+    const path = `/products/${encodeURIComponent(product.slug || slug)}`;
 
     return {
       metadataBase: new URL(BASE_URL),
-      title: `Buy ${product.name} Online | Research Chemicals | BuyResearchChems`,
+      title: product.name,
       description: shortDesc,
-      keywords: [
-        product.name,
-        product.name.toLowerCase() + ' for sale',
-        'buy ' + product.name.toLowerCase(),
-        ...categoryKeywords,
-        'research chemicals',
-        'synthetic cannabinoids',
-        'opioids',
-        'nitazenes',
-        'BuyResearchChems',
-        'high purity',
-        'certificate of analysis',
-        'lab verified',
-      ],
+      keywords: [],
       alternates: {
-        canonical: `/products/${slug}`,
+        canonical: path,
       },
       openGraph: {
         title: `${product.name} | BuyResearchChems`,
         description: shortDesc,
-        url: `/products/${slug}`,
+        url: path,
         type: 'website',
         images: [
           {
             url: image,
-            width: 1200,
-            height: 630,
-            alt: product.name,
+            alt: productImage ? product.name : 'BuyResearchChems site icon',
           },
         ],
       },
       twitter: {
-        card: 'summary_large_image',
+        card: productImage ? 'summary_large_image' : 'summary',
         title: `${product.name} | BuyResearchChems`,
         description: shortDesc,
         images: [image],
@@ -70,8 +57,9 @@ export async function generateMetadata({ params }) {
     };
   } catch {
     return {
-      title: 'BuyResearchChems | Research Chemicals',
-      description: 'Premium research chemicals — high purity, certificate of analysis, discreet shipping.',
+      title: 'Product Information Unavailable',
+      description: 'Product information is temporarily unavailable.',
+      robots: { index: false },
     };
   }
 }

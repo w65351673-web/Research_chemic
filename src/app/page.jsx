@@ -7,11 +7,13 @@ import { getOrganizationSchema, getWebsiteSchema } from '@/components/seo/SEOKey
 export const dynamic = 'force-dynamic';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://buyresearchchems.com';
+const homeTitle = 'BuyResearchChems';
+const homeDescription = 'Site information, frequently asked questions, policies, and contact details for BuyResearchChems.';
 
 export const metadata = {
   metadataBase: new URL(BASE_URL),
-  title: 'Buy Research Chemicals Online | 5cl-adba, 5fadb, JWH-018 | BuyResearchChems',
-  description: 'Buy premium research chemicals online at BuyResearchChems. High-purity synthetic cannabinoids (5cl-adba, 5fadb, jwh-018, adb-butinaca), opioids, nitazenes and lab-grade compounds with discreet worldwide shipping.',
+  title: { absolute: homeTitle },
+  description: homeDescription,
   keywords: [
     'buy research chemicals online',
     'research chemicals for sale',
@@ -36,22 +38,22 @@ export const metadata = {
     locale: 'en_US',
     url: BASE_URL,
     siteName: 'BuyResearchChems',
-    title: 'Buy Research Chemicals Online | 5cl-adba, 5fadb, JWH-018 | BuyResearchChems',
-    description: 'Premium synthetic cannabinoids, opioids, nitazenes and laboratory compounds. Worldwide discreet shipping. Shop BuyResearchChems today.',
+    title: homeTitle,
+    description: homeDescription,
     images: [
       {
-        url: `${BASE_URL}/images/logo.png`,
-        width: 1200,
-        height: 630,
-        alt: 'BuyResearchChems — Premium Research Chemicals',
+        url: '/images/site-icon.png',
+        width: 512,
+        height: 512,
+        alt: 'BuyResearchChems site icon',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Buy Research Chemicals Online | BuyResearchChems',
-    description: 'Premium synthetic cannabinoids, opioids, nitazenes and laboratory compounds. Worldwide discreet shipping.',
-    images: [`${BASE_URL}/images/logo.png`],
+    card: 'summary',
+    title: homeTitle,
+    description: homeDescription,
+    images: ['/images/site-icon.png'],
   },
 };
 

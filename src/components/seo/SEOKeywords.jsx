@@ -57,7 +57,7 @@ export const getProductSchema = (product) => {
     '@type': 'Product',
     name: product.name,
     description: product.description,
-    image: product.images?.[0] || `${BASE_URL}/images/logo.png`,
+    image: product.images?.[0] || undefined,
     brand: { '@type': 'Brand', name: 'BuyResearchChems' },
     offers: {
       '@type': 'Offer',
@@ -88,7 +88,7 @@ export const getOrganizationSchema = () => ({
   url: getBaseUrl(),
   logo: {
     '@type': 'ImageObject',
-    url: `${getBaseUrl()}/images/logo.png`,
+    url: `${getBaseUrl()}/images/site-icon.png`,
   },
   contactPoint: {
     '@type': 'ContactPoint',

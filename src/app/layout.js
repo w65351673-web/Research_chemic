@@ -58,18 +58,18 @@ export const metadata = {
     description: 'Premium synthetic cannabinoids, opioids, nitazenes and laboratory compounds. Worldwide discreet shipping.',
     images: [
       {
-        url: `${BASE_URL}/images/logo.png`,
-        width: 1200,
-        height: 630,
-        alt: 'BuyResearchChems — Premium Research Chemicals',
+        url: '/images/site-icon.png',
+        width: 512,
+        height: 512,
+        alt: 'BuyResearchChems site icon',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'BuyResearchChems | Premium Research Chemicals',
     description: 'Premium synthetic cannabinoids, opioids, nitazenes and laboratory compounds. Worldwide discreet shipping.',
-    images: [`${BASE_URL}/images/logo.png`],
+    images: ['/images/site-icon.png'],
   },
   icons: {
     icon: [
@@ -124,7 +124,7 @@ export default function RootLayout({ children }) {
           </CartProvider>
         </AuthProvider>
 
-        {/* Live Chat — add Tawk.to / Intercom widget ID here */}
+        {/* Tab alerts are controlled by "Disable browser tab notification" in Tawk.to Widget Behavior. */}
         <Script
           id="tawk-to-widget"
           strategy="afterInteractive"
