@@ -7,7 +7,7 @@ import { getOrganizationSchema, getWebsiteSchema } from '@/components/seo/SEOKey
 export const dynamic = 'force-dynamic';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://buyresearchchems.com';
-const homeTitle = 'BuyResearchChems';
+const homeTitle = 'BuyResearchChems | Site Information, Policies and FAQs';
 const homeDescription = 'Site information, frequently asked questions, policies, and contact details for BuyResearchChems.';
 
 export const metadata = {
